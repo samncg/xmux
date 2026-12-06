@@ -1,0 +1,11 @@
+{
+  "name": "XMUX — XMUM Campus Companion",
+  "short_name": "XMUX",
+  "description": "Unofficial campus companion for Xiamen University Malaysia students.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F3F0",
+  "theme_color": "#1E5F63",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

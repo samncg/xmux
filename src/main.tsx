@@ -12,7 +12,7 @@ import App from './App';
 import { useStore } from './lib/store';
 
 // Dev-only handle for poking the camera and state from the browser console.
-if (import.meta.env.DEV) (window as unknown as { xmux: typeof useStore }).xmux = useStore;
+if (import.meta.env.DEV || import.meta.env.MODE === 'android-debug') (window as unknown as { xmux: typeof useStore }).xmux = useStore;
 
 initNative();
 

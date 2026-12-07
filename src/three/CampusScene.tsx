@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useThree } from '@react-three/fiber';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -8,6 +8,7 @@ import { getPlace, PLACE_BY_BUILDING } from '../data/places';
 import { Ground, Roads, Trees, Buildings, palette, type Palette } from './World';
 import { Labels, Zones, RouteLine, UserDot, Clouds, Boundary } from './Overlays';
 import { CameraRig, type Layout } from './CameraRig';
+import { useSplashGone } from '../lib/native';
 
 function SkyDome({ p }: { p: Palette }) {
   const mat = useMemo(
@@ -56,6 +57,12 @@ export function CampusScene({ viewOffset, layout }: { viewOffset: { x: number; y
   const hoverB = getPlace(hoverId)?.building ?? null;
 
   const high = quality === 'high';
+  // three.js can't fully rebuild a scene after the GPU drops the WebGL context (Android does
+  // this under memory pressure), so remount the canvas and recreate everything instead.
+  const [glKey, setGlKey] = useState(0);
+  // In the Android app, a WebGL canvas created while the splash screen covers the WebView
+  // draws but is never shown, so wait until the splash has gone.
+  const splashGone = useSplashGone();
   return (
     <div
       className="map-layer"
@@ -63,7 +70,11 @@ export function CampusScene({ viewOffset, layout }: { viewOffset: { x: number; y
       aria-label="3D map of the XMUM campus"
       role="img"
     >
-      <Canvas
+      {splashGone && <Canvas
+        key={glKey}
+        onCreated={({ gl }) => {
+          gl.domElement.addEventListener('webglcontextrestored', () => setGlKey((k) => k + 1), { once: true });
+        }}
         shadows={high ? 'soft' : false}
         dpr={high ? [1, 2] : [1, 1.25]}
         frameloop={paused ? 'never' : 'always'}
@@ -118,7 +129,7 @@ export function CampusScene({ viewOffset, layout }: { viewOffset: { x: number; y
         <Labels />
         <Clouds />
         <CameraRig viewOffset={viewOffset} layout={layout} />
-      </Canvas>
+      </Canvas>}
     </div>
   );
 }

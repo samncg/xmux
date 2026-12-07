@@ -2,6 +2,7 @@
  * Android (Capacitor) integration. Everything here is a no-op in the browser, so the
  * same build runs as a website and inside the Android app.
  */
+import { useSyncExternalStore } from 'react';
 import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { LocalNotifications } from '@capacitor/local-notifications';
@@ -140,10 +141,29 @@ export function initNative() {
   sync();
   useStore.subscribe(sync);
   App.addListener('resume', () => { last = ''; sync(); });
+  // Fallback in case the intro never asks (the splash auto-hides after 3 s anyway).
+  setTimeout(hideSplash, 3500);
 }
+
+// ------------------------------------------------------------ splash screen
+let splashGone = !isNative;
+const splashListeners = new Set<() => void>();
 
 /** Called by the intro once its first frame is on screen, so there's no blank gap after the splash. */
 export function hideSplash() {
-  if (!isNative) return;
-  SplashScreen.hide({ fadeOutDuration: 250 }).catch(() => {});
+  if (!isNative || splashGone) return;
+  SplashScreen.hide({ fadeOutDuration: 250 })
+    .catch(() => {})
+    .finally(() => {
+      // Let the fade finish and the WebView draw a frame before anything waits on it.
+      setTimeout(() => { splashGone = true; splashListeners.forEach((f) => f()); }, 300);
+    });
+}
+
+/** True once the splash screen is off screen (always true in the browser). */
+export function useSplashGone() {
+  return useSyncExternalStore(
+    (on) => { splashListeners.add(on); return () => splashListeners.delete(on); },
+    () => splashGone,
+  );
 }

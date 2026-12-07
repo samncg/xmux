@@ -11,6 +11,7 @@ import { openClub } from '../../lib/nav';
 import { CATEGORY_ICON } from '../../components/icons';
 import { PageHeader, SampleBanner, Segmented, Switch, Modal, Empty } from '../../components/ui';
 import { RoofMark } from '../../components/Intro';
+import { saveFile } from '../../lib/native';
 
 // ------------------------------------------------------------ shuttle
 export function ShuttlePage() {
@@ -330,12 +331,9 @@ export function SettingsPage() {
 
         <div className="section-h" style={{ paddingLeft: 4 }}><h2>Your data</h2></div>
         <div className="card pad col" style={{ gap: 10 }}>
-          <span className="tiny muted">Everything you add (timetable, posts, reviews, ratings) is stored only in this browser.</span>
+          <span className="tiny muted">Everything you add (timetable, posts, reviews, ratings) is stored only on this device</span>
           <button className="btn" onClick={() => {
-            const raw = localStorage.getItem('xmux-v1') ?? '{}';
-            const url = URL.createObjectURL(new Blob([raw], { type: 'application/json' }));
-            const a = document.createElement('a'); a.href = url; a.download = 'xmux-data.json'; a.click();
-            setTimeout(() => URL.revokeObjectURL(url), 2000);
+            saveFile('xmux-data.json', localStorage.getItem('xmux-v1') ?? '{}', 'application/json');
           }}><Download size={16} /> Export my data</button>
           <button className="btn" style={{ color: 'var(--danger)' }} onClick={() => setConfirm(true)}><RotateCcw size={16} /> Reset everything</button>
         </div>

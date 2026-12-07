@@ -5,6 +5,7 @@ import { NEWS, type NewsCategory } from '../../data/news';
 import { relTime, fmtDate } from '../../lib/time';
 import { PageHeader, SampleBanner, Empty } from '../../components/ui';
 import { NewsArt } from './NewsArt';
+import { shareText } from '../../lib/native';
 
 const CATS: ('All' | NewsCategory)[] = ['All', 'Announcements', 'Academic', 'Campus life', 'Research', 'Sports', 'Careers'];
 
@@ -55,7 +56,7 @@ export function ArticlePage({ id }: { id: string }) {
       <PageHeader tab="more" title="" right={
         <button className="icon-btn" aria-label="Share" onClick={async () => {
           const text = `${n.title}. ${n.summary}`;
-          try { if (navigator.share) await navigator.share({ title: n.title, text }); else { await navigator.clipboard.writeText(text); toast({ text: 'Copied to clipboard' }); } } catch { /* cancelled */ }
+          try { if (!(await shareText(n.title, text))) toast({ text: 'Copied to clipboard' }); } catch { /* cancelled */ }
         }}><Share2 size={19} /></button>
       } />
       <div style={{ margin: '0 16px', height: 180, borderRadius: 'var(--r-card)', overflow: 'hidden', position: 'relative' }}><NewsArt art={n.art} /></div>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status-bar icon for class reminders: the XMUX roof mark as a white silhouette. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <group android:translateY="16">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M2,22 Q20,18 36,4 Q52,18 70,22 L66,25 Q50,22 36,11 Q22,22 6,25 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M15.6,28 H56.4 A1.6,1.6 0 0 1 56.4,31.2 H15.6 A1.6,1.6 0 0 1 15.6,28 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M21.6,34 H50.4 A1.6,1.6 0 0 1 50.4,37.2 H21.6 A1.6,1.6 0 0 1 21.6,34 Z" />
+    </group>
+</vector>

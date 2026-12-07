@@ -18,12 +18,12 @@ export function palette(night: boolean) {
         pitch: { tennis: '#33493f', volleyball: '#45433d', soccer: '#2e4b30', basketball: '#45433d' } as Record<string, string>,
       }
     : {
-        outside: '#cfd2b7', campus: '#a8c287', lawn: '#b6d293', park: '#a3c485', forest: '#5c7d47', parking: '#c8c5bc',
-        asphalt: '#8f8c88', paving: '#efe4cf', water: '#5b9aa6', track: '#b8573d', field: '#6aa457',
-        wall: '#efe5d3', roof: '#b5523a', contextWall: '#dad5cc', contextRoof: '#c3beb5', white: '#f4f2ec',
+        outside: '#e8eae6', campus: '#b3cc95', lawn: '#bfd8a0', park: '#adca91', forest: '#63834e', parking: '#dcdedd',
+        asphalt: '#a3a6a9', paving: '#f6f6f4', water: '#5b9aa6', track: '#b8573d', field: '#6aa457',
+        wall: '#f3f1ec', roof: '#b5523a', contextWall: '#e7e8e7', contextRoof: '#d2d4d4', white: '#f7f7f6',
         tree: ['#4f7a3b', '#5c8a43', '#466e35', '#6b9550'], trunk: '#7a5a3c',
-        sky: ['#9fc8e0', '#f3ede3'], fog: '#e8e6dc', soil: '#b89c74', pool: '#8fcad6', hedge: '#3d6431',
-        pitch: { tennis: '#6f8c80', volleyball: '#a39d90', soccer: '#6a9a5c', basketball: '#a09a8d' } as Record<string, string>,
+        sky: ['#c4dbe8', '#f8f9fa'], fog: '#eef0f1', soil: '#b9a487', pool: '#8fcad6', hedge: '#3d6431',
+        pitch: { tennis: '#6f8c80', volleyball: '#a8a8a4', soccer: '#6a9a5c', basketball: '#a6a6a2' } as Record<string, string>,
       };
 }
 export type Palette = ReturnType<typeof palette>;

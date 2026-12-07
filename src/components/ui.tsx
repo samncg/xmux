@@ -2,6 +2,7 @@ import { type ReactNode, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, Star, FlaskConical, X } from 'lucide-react';
 import { useStore, type Tab } from '../lib/store';
+import { pushBack } from '../lib/native';
 
 export function Stars({ value, size = 14 }: { value: number; size?: number }) {
   return (
@@ -82,7 +83,8 @@ export function Modal({ open, onClose, title, children }: { open: boolean; onClo
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    const offBack = pushBack(onClose);
+    return () => { window.removeEventListener('keydown', onKey); offBack(); };
   }, [open, onClose]);
   return (
     <AnimatePresence>

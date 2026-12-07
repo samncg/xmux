@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { motion, type Variants } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useStore } from '../lib/store';
+import { hideSplash } from '../lib/native';
 
 const container: Variants = {
   hidden: {},
@@ -14,7 +15,7 @@ const item: Variants = {
   exit: { opacity: 0, y: -16, transition: { duration: 0.45, ease: [0.55, 0, 0.75, 0.2] as const } },
 };
 
-export function RoofMark({ color = '#fff' }: { color?: string }) {
+export function RoofMark({ color = '#fff', bars = color }: { color?: string; bars?: string }) {
   // swallow-tail roof silhouette, a nod to Jiageng architecture
   return (
     <svg className="roof-mark" viewBox="0 0 72 40" aria-hidden>
@@ -25,8 +26,8 @@ export function RoofMark({ color = '#fff' }: { color?: string }) {
         animate={{ pathLength: 1, opacity: 1 }}
         transition={{ duration: 1.2, ease: 'easeInOut' }}
       />
-      <motion.rect x="14" y="27" width="44" height="3" rx="1.5" fill={color} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.6, duration: 0.6 }} style={{ originX: 0.5 }} />
-      <motion.rect x="20" y="33" width="32" height="3" rx="1.5" fill={color} opacity={0.7} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.8, duration: 0.6 }} style={{ originX: 0.5 }} />
+      <motion.rect x="14" y="27" width="44" height="3" rx="1.5" fill={bars} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.6, duration: 0.6 }} style={{ originX: 0.5 }} />
+      <motion.rect x="20" y="33" width="32" height="3" rx="1.5" fill={bars} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.8, duration: 0.6 }} style={{ originX: 0.5 }} />
     </svg>
   );
 }
@@ -48,6 +49,11 @@ export function Intro() {
   }, [onboarded]);
 
   useEffect(() => {
+    const t = setTimeout(hideSplash, 120);
+    return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') enter(); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -64,7 +70,7 @@ export function Intro() {
         onClick={onboarded ? enter : undefined}
       >
         <div>
-          <motion.div variants={item}><RoofMark /></motion.div>
+          <motion.div variants={item}><RoofMark color="var(--accent)" bars="var(--ink)" /></motion.div>
           <motion.h1 variants={item}>XMUX</motion.h1>
           <motion.div variants={item} className="zh" lang="zh">厦大马来西亚分校 · 校园助手</motion.div>
           <motion.p variants={item} className="tagline">
@@ -78,10 +84,10 @@ export function Intro() {
             </motion.p>
           )}
           <motion.div variants={item} style={{ marginTop: 24, display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
-            <button className="cta" onClick={enter} autoFocus>
+            <button className="cta" onClick={enter}>
               {onboarded ? 'Skip' : 'Enter campus'} <ArrowRight size={18} />
             </button>
-            <span style={{ fontSize: 12, opacity: 0.75, maxWidth: 280 }}>
+            <span style={{ fontSize: 12, color: 'var(--ink-3)', maxWidth: 280 }}>
               Unofficial student app, not affiliated with XMUM. Map data © OpenStreetMap contributors
             </span>
           </motion.div>

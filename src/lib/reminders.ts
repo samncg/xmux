@@ -4,8 +4,10 @@ import { upcoming } from './timetable';
 import { getPlace } from '../data/places';
 import { quickWalk } from './routing';
 import { fmtClock, fmtWalk } from './time';
+import { isNative, requestNativeNotifications } from './native';
 
 export async function requestNotifications() {
+  if (isNative) return requestNativeNotifications();
   if (!('Notification' in window)) return 'unsupported' as const;
   if (Notification.permission === 'granted') return 'granted' as const;
   if (Notification.permission === 'denied') return 'denied' as const;
@@ -35,10 +37,11 @@ export function useReminders() {
         const body = `${u.session.location || place?.name || 'Location not set'}${walk ? ` · about ${walk} walk` : ''}`;
         s.toast({
           icon: 'bell',
-          text: `${title} — ${body}`,
+          text: `${title}. ${body}`,
           action: place ? { label: 'Directions', run: () => useStore.getState().openDirections(place.id, 'me') } : undefined,
         });
-        if (s.settings.notifications && 'Notification' in window && Notification.permission === 'granted') {
+        // In the Android app the system notification is already scheduled (see native.ts).
+        if (!isNative && s.settings.notifications && 'Notification' in window && Notification.permission === 'granted') {
           try {
             const n = new Notification(title, { body, tag: key, icon: '/icon.svg' });
             n.onclick = () => { window.focus(); if (place) useStore.getState().openDirections(place.id, 'me'); };

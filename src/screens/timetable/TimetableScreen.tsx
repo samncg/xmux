@@ -12,6 +12,7 @@ import { getPlace, resolveLocation } from '../../data/places';
 import { DAY_SHORT, DAY_LONG, fmtClock, toMin, fmtWalk } from '../../lib/time';
 import { quickWalk } from '../../lib/routing';
 import { Segmented, Empty, PageHeader, Switch, Code } from '../../components/ui';
+import { saveFile } from '../../lib/native';
 
 function weekDates() {
   const d = new Date();
@@ -21,14 +22,7 @@ function weekDates() {
   return Array.from({ length: 7 }, (_, i) => { const x = new Date(monday); x.setDate(monday.getDate() + i); return x; });
 }
 
-function download(name: string, text: string, type = 'text/calendar') {
-  const url = URL.createObjectURL(new Blob([text], { type }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-}
+const download = (name: string, text: string, type = 'text/calendar') => saveFile(name, text, type);
 
 function ClassCard({ s, date }: { s: ClassSession; date: Date }) {
   const place = getPlace(s.placeId);

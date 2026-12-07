@@ -7,6 +7,7 @@ import { getPlace, PLACES } from '../../data/places';
 import { relTime, fmtClock, fmtDate } from '../../lib/time';
 import { CLUB_ICON } from '../../components/icons';
 import { Avatar, PageHeader, Segmented, Empty, Switch, SampleBanner } from '../../components/ui';
+import { saveFile } from '../../lib/native';
 
 const boardOf = (id: BoardId) => BOARDS.find((b) => b.id === id)!;
 const hhmm = (ts: number) => { const d = new Date(ts); return `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; };
@@ -232,9 +233,7 @@ export function ComposePage({ board }: { board?: string }) {
 function downloadEvent(title: string, at: number, end: number, where: string) {
   const f = (t: number) => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//XMUX//Events//EN', 'BEGIN:VEVENT', `UID:${at}-${title.length}@xmux`, `DTSTAMP:${f(Date.now())}`, `DTSTART:${f(at)}`, `DTEND:${f(end)}`, `SUMMARY:${title}`, `LOCATION:${where}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-PT30M', `DESCRIPTION:${title}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-  const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-  const a = document.createElement('a'); a.href = url; a.download = 'event.ics'; a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  saveFile('event.ics', ics, 'text/calendar');
 }
 
 export function ClubPage({ id }: { id: string }) {

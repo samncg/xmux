@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useStore } from './store';
+import { setNativeTheme } from './native';
 
 export function useResolvedTheme(): 'light' | 'dark' {
   const pref = useStore((s) => s.settings.theme);
@@ -20,7 +21,8 @@ export function useApplyTheme() {
   const theme = useResolvedTheme();
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', theme === 'dark' ? '#141312' : '#F4F3F0'));
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', theme === 'dark' ? '#0E0E10' : '#FFFFFF'));
+    setNativeTheme(theme);
   }, [theme]);
   return theme;
 }

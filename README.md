@@ -12,6 +12,25 @@ npm run dev        # http://localhost:5173 (also on your LAN, so you can open it
 npm run build      # type-check + production build into dist/
 ```
 
+## Android app
+
+The Android app wraps the same web build with [Capacitor](https://capacitorjs.com). It adds what
+a browser tab can't do well: class reminders that arrive while the app is closed, the hardware back
+button, edge-to-edge layout under the system bars, a native share sheet for calendar exports, and
+bundled fonts so it works offline (the map data ships inside the app; only weather needs a connection).
+
+Needs Android Studio (or JDK 21 plus the Android SDK). From a plain terminal, point `JAVA_HOME` at
+Android Studio's bundled JDK first, e.g. `$env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'`.
+
+```powershell
+npm run android:build   # web build + sync into android/ + debug APK
+npm run android:open    # open the project in Android Studio to run on a phone or emulator
+```
+
+The debug APK lands in `android/app/build/outputs/apk/debug/app-debug.apk`. To install it on a
+phone, enable developer options and USB debugging, then `adb install -r` that file. App icons and
+splash screens come from `scripts/make-icons.mjs` → `assets/` → `npx capacitor-assets generate --android`.
+
 ## What's real and what's sample
 
 | Area | Source | Where to change it |

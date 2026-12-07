@@ -47,7 +47,12 @@ export function MapSheet() {
     const visible = heights[snap];
     useSheetGeom.setState({ visible });
     const delay = useStore.getState().introPhase === 'flying' ? 2.2 : 0;
-    controls.start({ y: H - visible, transition: { type: 'spring', damping: 34, stiffness: 300, delay } });
+    // Start on the next frame: on first mount (and React's dev double-mount) the controls
+    // aren't bound to the element yet, and a start() then is silently dropped.
+    const raf = requestAnimationFrame(() => {
+      controls.start({ y: H - visible, transition: { type: 'spring', damping: 34, stiffness: 300, delay } });
+    });
+    return () => cancelAnimationFrame(raf);
   }, [snap, vh, desktop, H, controls]);
 
   const onDragEnd = (_: unknown, info: PanInfo) => {
